@@ -1,5 +1,7 @@
 # Seismological Data Analysis Application
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25178668.svg)](https://doi.org/10.5281/zenodo.25178668)
+
 A modular graphical application, built with Streamlit, for the analysis of
 earthquake waveform data. It brings the main steps of an earthquake study into
 one interface: data preparation, phase picking and location, source parameters,
@@ -291,6 +293,18 @@ of Mw on window length or sampling rate.
 ```bash
 python -m pytest tests/source_params/ -v
 ```
+
+## Citation
+
+If you use the application in published work, please cite the version you used:
+
+Tijani, M. A., & Abdelfattah, A. K. (2026). *Seismological Data Analysis
+Application* (Version 1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25178669
+
+The DOI 10.5281/zenodo.25178668 refers to all versions and resolves to the
+latest release. `CITATION.cff` holds the same metadata, and the "Cite this
+repository" button on GitHub formats it as APA or BibTeX.
 
 ## Licence
 

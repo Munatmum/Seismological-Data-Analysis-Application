@@ -16,6 +16,15 @@ authors:
     family-names: "Abdelfattah"
     affiliation: "Department of Geology and Geophysics, College of Science, King Saud University, P. O. Box 2455, 11451 Riyadh, Saudi Arabia"
 version: "1.0.0"
+doi: "10.5281/zenodo.25178669"
+date-released: "2026-12-14"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25178669"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25178668"
+    description: "All versions (concept DOI); resolves to the latest release"
 license: MIT
 repository-code: "https://github.com/Munatmum/Seismological-Data-Analysis-Application"
 keywords:
