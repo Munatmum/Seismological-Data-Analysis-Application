@@ -1,0 +1,24 @@
+{
+ "station": "XI.RAYN",
+ "latitude": 23.521999,
+ "longitude": 45.500801,
+ "elevation_m": 792.0,
+ "deployment": "Broadband Seismic Characterization of the Arabian Shield (IRIS/PASSCAL, network XI, 1995-1997)",
+ "events": 275,
+ "record": "P - 60 s to P + 150 s, raw counts, 40 Hz, E/N/Z",
+ "application_result": {
+  "H_km": 38.7,
+  "H_68pct_km": [
+   38.3,
+   39.3
+  ],
+  "vp_vs": 1.764,
+  "vp_vs_68pct": [
+   1.75,
+   1.775
+  ],
+  "n_rfs": 106,
+  "settings": "iterative deconvolution, Gaussian a = 2.5, ZRT, 20 Hz, window -10 to 120 s, band 0.05-2 Hz, minimum SNR 4, Vp 6.3 km/s"
+ },
+ "published": "Moho about 40 km beneath Ar Rayn (Park and Levin, 2000)"
+}

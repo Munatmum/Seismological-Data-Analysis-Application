@@ -1,0 +1,66 @@
+{
+  "name": "spectral_cnn_v2",
+  "created": "2026-10-17",
+  "description": "1-D CNN deep ensemble: displacement spectrum -> log10 Omega0, log10 fc, t* with Gaussian uncertainty",
+  "training_data": "synthetic Brune spectra (ml_models/source_params/synth.py)",
+  "priors": {
+    "fc_min": 0.2,
+    "fc_max": 40.0,
+    "tstar_max": 0.15,
+    "n_min": 1.8,
+    "n_max": 2.3,
+    "band_fmin": [
+      0.15,
+      1.5
+    ],
+    "band_fmax": [
+      6.0,
+      48.0
+    ],
+    "scatter_dex": [
+      0.03,
+      0.15
+    ],
+    "site_bump_max_dex": 0.3,
+    "p_resonance": 0.5,
+    "p_noise_mask": 0.6,
+    "snr_min": 2.0
+  },
+  "n_train": 200000,
+  "members": 4,
+  "epochs": 10,
+  "val_nll_per_member": [
+    -0.29074278473854065,
+    -0.33883294463157654,
+    -0.3620283901691437,
+    -0.3043164014816284
+  ],
+  "numpy_torch_max_diff": 1.5497207641601562e-06,
+  "heldout_metrics": {
+    "log10_omega0_rel": {
+      "bias": -0.0037115425802767277,
+      "rmse": 0.32421934604644775,
+      "mad": 0.1834724396467209,
+      "coverage_68": 0.6933,
+      "coverage_95": 0.96305,
+      "median_sd": 0.2504040598869324
+    },
+    "log10_fc": {
+      "bias": 0.00016519670316483825,
+      "rmse": 0.28087088465690613,
+      "mad": 0.1564841866493225,
+      "coverage_68": 0.6964,
+      "coverage_95": 0.9602,
+      "median_sd": 0.2582769989967346
+    },
+    "tstar_s": {
+      "bias": -4.473009175853804e-05,
+      "rmse": 0.02325403317809105,
+      "mad": 0.011142175644636154,
+      "coverage_68": 0.6908,
+      "coverage_95": 0.9628,
+      "median_sd": 0.019324688240885735
+    }
+  },
+  "torch_version": "2.14.1+cu130"
+}

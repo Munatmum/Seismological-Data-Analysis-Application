@@ -1,0 +1,226 @@
+# =============================================================================
+# Receiver-function module: default configuration
+#
+# A copy of the values actually used is written to <project>/project.yaml at run time,
+# so a project always carries the settings that produced it. Editing this file changes
+# the defaults for NEW projects only; existing projects keep their own snapshot.
+#
+# Every value here also appears in the provenance row of any result it influenced, so a
+# stored result can be regenerated from the database alone.
+# =============================================================================
+
+project:
+  # Created on first use if absent. Relative paths resolve against the working directory.
+  root: "./rf_project"
+  # Short note carried into exports, e.g. "Jazan array, 2015-2020".
+  description: ""
+
+# -----------------------------------------------------------------------------
+# Data acquisition (see core/download.py)
+# -----------------------------------------------------------------------------
+download:
+  waveform_provider: IRIS        # IRIS, ORFEUS, GFZ, RESIF, INGV, ...
+  metadata_provider: null        # null -> same as waveform_provider
+  catalog_provider: USGS         # USGS, IRIS, ISC, GFZ, EMSC
+
+  network: "IU"
+  station: "*"
+  location: "*"
+  channel: "BH?,HH?"
+
+  starttime: "2015-01-01"
+  endtime: "2020-01-01"
+  min_magnitude: 5.5
+  max_magnitude: 9.5
+  min_depth_km: 0.0
+  max_depth_km: 700.0
+  max_events: 500
+
+  # 30-95 deg keeps P a clean, steeply incident first arrival: below ~30 deg
+  # upper-mantle triplications contaminate it, beyond ~95 deg it diffracts into the
+  # core shadow. Widen these only deliberately.
+  min_distance_deg: 30.0
+  max_distance_deg: 95.0
+
+  seconds_before_p: 100.0
+  seconds_after_p: 300.0
+  velocity_model: iasp91
+
+# -----------------------------------------------------------------------------
+# Preprocessing (see core/preprocess.py)
+# -----------------------------------------------------------------------------
+preprocess:
+  remove_response: true
+  output_units: VEL              # DISP | VEL | ACC
+  water_level: 60.0
+  pre_filt: [0.01, 0.02, 8.0, 10.0]
+
+  detrend_type: linear
+  taper_fraction: 0.05
+  target_sampling_rate: 20.0
+  # The upper corner must stay below the Nyquist frequency of the target rate;
+  # the code refuses the configuration otherwise rather than aliasing silently.
+  bandpass: [0.05, 2.0]
+  corners: 2
+  zerophase: true
+
+  rotation: ZRT                  # ZNE | ZRT | LQT
+  surface_vp: 6.0                # km/s, only used to set the LQT incidence angle
+  velocity_model: iasp91
+
+  window_start: -10.0            # s relative to the theoretical P arrival
+  window_end: 120.0
+
+# -----------------------------------------------------------------------------
+# Quality control (see core/qc.py)
+# -----------------------------------------------------------------------------
+qc:
+  # Pre-computation
+  # SNR is the PEAK absolute amplitude after the arrival over the RMS of the noise
+  # window. The alternative, "rms", divides the two RMS values -- do not switch without
+  # re-choosing min_snr, because the two are on different scales. Peak is the default
+  # because a P arrival is a 1-2 s transient: its RMS over a window of length T is
+  # diluted by sqrt(tau/T), so an RMS-ratio threshold is really a statement about the
+  # window length. On clean synthetic records the RMS ratio falls from 6.8 (1 s window)
+  # to 1.5 (20 s) while the peak ratio stays at 14.
+  snr_metric: peak
+  min_snr: 4.0
+  # The noise window should be LONG: a longer stretch is a better noise estimate. The
+  # signal window is only a SEARCH span for the peak, so lengthening it cannot lower the
+  # score; it needs to cover the timing error of the 1-D model, no more.
+  snr_noise_seconds: 20.0
+  snr_signal_seconds: 10.0
+  require_three_components: true
+  amplitude_mad_limit: 4.0       # robust z-score, not standard deviations
+
+  # Post-computation
+  min_variance_reduction: 60.0
+  max_rms_ratio: 0.8
+  max_peak_offset_s: 0.5
+  # The effective dominance threshold is the larger of this and
+  # peak_dominance_margin * sqrt(2 ln 2N), because white noise itself scores ~4.
+  min_peak_dominance: 3.0
+  peak_dominance_margin: 1.3
+  min_xcorr_with_stack: 0.4
+
+  # Population rules applied by the auto-reject form
+  min_magnitude: 5.5
+  baz_ranges: null               # e.g. [[0, 120], [300, 360]]; null accepts all
+
+# -----------------------------------------------------------------------------
+# Deconvolution (see core/deconv.py)
+# -----------------------------------------------------------------------------
+deconvolution:
+  method: iterative              # waterlevel | iterative | multitaper
+  gauss_a: 2.5                   # Hz; G(w) = exp(-w^2 / 4a^2). 1.0 ~ 1.2 Hz usable
+  tshift: 10.0                   # s of pre-arrival time in the result
+  component: R                   # R with ZRT, Q with LQT
+
+  waterlevel:
+    water_level: 0.01            # fraction of the peak denominator power
+
+  iterative:
+    max_iterations: 200
+    min_improvement: 0.001       # percent variance; stop when a spike gains less
+
+  multitaper:
+    # NW = 2.0, not the conventional 4.0. Taper averaging smooths over
+    # W = NW/(N*dt), which attenuates any phase with delay > 1/W: at NW = 3 the
+    # PpPs multiple reverses sign. Raise NW only if you do not need multiple
+    # amplitudes. See multitaper_deconvolve's docstring.
+    time_bandwidth: 2.0
+    n_tapers: null               # null -> 2*NW - 1
+    damping: 0.01                # multiple of the mean denominator power
+
+# -----------------------------------------------------------------------------
+# H-kappa stacking (see core/hk.py)
+# -----------------------------------------------------------------------------
+hk:
+  h_min: 20.0
+  h_max: 60.0
+  h_step: 0.25
+  k_min: 1.60
+  k_max: 2.00
+  k_step: 0.005
+  vp: 6.30
+  vp_grid: null                  # e.g. [6.0, 6.2, 6.4]; H and Vp trade off strongly
+  # Zhu & Kanamori (2000) weights: Ps, PpPs, PsPs+PpSs. The third is subtracted.
+  w1: 0.70
+  w2: 0.20
+  w3: 0.10
+  n_bootstrap: 300
+  confidence: 95.0
+  random_seed: 20260912
+
+# -----------------------------------------------------------------------------
+# Stacking and moveout (see core/stacking.py)
+# -----------------------------------------------------------------------------
+stacking:
+  kind: linear                   # linear | phase
+  # Phase weighting is NON-LINEAR: its amplitudes must not be fed to H-kappa or to
+  # any amplitude-based interpretation. Use it to see weak arrivals, not to measure.
+  nu: 2.0
+  apply_moveout: false
+  # Crustal Ps moveout across the whole 30-95 deg window is only about 0.25 s, so
+  # correction matters for deep interfaces and multiples rather than for the Moho Ps.
+  reference_rayp: 0.0618
+  model_name: iasp91
+  n_bootstrap: 200
+  confidence: 95.0
+
+  binning:
+    variable: baz                # baz | rayp
+    bin_width: 30.0
+    overlap: 15.0
+    min_per_bin: 3
+    wrap_360: true               # required for back-azimuth, or bins truncate at north
+
+# -----------------------------------------------------------------------------
+# CCP stacking (see core/ccp.py)
+# -----------------------------------------------------------------------------
+ccp:
+  depth_min: 0.0
+  depth_max: 120.0
+  depth_step: 1.0
+  lat_step: 0.1                  # degrees; 0.1 deg ~ 11 km
+  lon_step: 0.1
+  bin_radius_km: 25.0
+  min_hits: 3                    # cells below this are blanked, not drawn as zero
+  distance_weight_power: 0.0     # 0 -> boxcar within the radius
+  model_name: iasp91
+  lat_range: null
+  lon_range: null
+
+# -----------------------------------------------------------------------------
+# Joint inversion (see core/inversion.py)
+# -----------------------------------------------------------------------------
+inversion:
+  n_layers: 4
+  kappa: 1.75
+  vs_halfspace: 4.47
+  invert_thickness: true
+  vs_bounds: [2.0, 4.6]
+  thickness_bounds: [2.0, 40.0]
+
+  rf_sigma: 0.02                 # amplitude uncertainty
+  dispersion_sigma: 0.05         # km/s
+  rf_weight: 1.0
+  dispersion_weight: 1.0
+  rf_window: [-2.0, 30.0]
+
+  n_steps: 4000
+  n_walkers: 24
+  burn_fraction: 0.4
+  dispersion_scan: 200           # phase-velocity samples per period in the root search
+  random_seed: 20260913
+
+# -----------------------------------------------------------------------------
+# Figures and export
+# -----------------------------------------------------------------------------
+output:
+  figure_format: pdf             # pdf | png | svg
+  figure_dpi: 300
+  gather_time_range: [-2.0, 30.0]
+  gather_sort: baz               # baz | rayp
+  sac_export: true
+  mseed_export: false

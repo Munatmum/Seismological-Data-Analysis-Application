@@ -1,0 +1,66 @@
+# ============================================================================
+#  Seismological data analysis application  --  Python dependencies
+#
+#  One file for every module: data processing, earthquake location, source
+#  parameters (IB-SPE), moment tensor inversion, focal mechanisms, receiver
+#  functions, and the machine-learning layer (deep-learning phase pickers and
+#  the CNN source-parameter model).
+#
+#  Python 3.10 or later (SeisBench needs 3.10+; tested with 3.12 and 3.13).
+#
+#      pip install -r requirements.txt
+#
+#  PyTorch is the largest package.  pip installs the default build for the
+#  machine; on Linux that includes the NVIDIA CUDA libraries (about 5 GB).
+#  For a smaller CPU-only installation (about 1 GB), install PyTorch first:
+#
+#      pip install torch --index-url https://download.pytorch.org/whl/cpu
+#      pip install -r requirements.txt
+#
+#  Google Colab
+#  ------------
+#      !pip install -q -r requirements.txt
+#
+#  If pip reports that numpy, pandas or matplotlib were upgraded, restart the
+#  runtime once (Runtime > Restart session) before importing anything.  Colab
+#  serves no web port by itself, so start the application behind a tunnel:
+#      !streamlit run main.py --server.port 8501 --server.headless true &
+#      !npx -y localtunnel --port 8501
+# ============================================================================
+
+# --- core: the application does not start without these ---------------------
+streamlit>=1.44             # shared navigation menu (st.navigation) with per-page settings
+numpy>=1.23
+scipy>=1.9
+pandas>=1.5
+matplotlib>=3.6             # publication figures, beachballs, RF sections
+plotly>=5.24                # 5.24 is the first release with the MapLibre traces
+obspy>=1.4.1                # waveform/metadata I/O, TauP, QuakeML, geodesics
+emcee>=3.1                  # affine-invariant sampler used by modules/ibspe
+PyYAML>=6.0                 # receiver-function project database
+cartopy>=0.22               # coastlines and borders on publication/RF maps
+pygmt>=0.11                 # GMT maps (every geographic map in the app). PyGMT needs the
+                            # GMT 6 library, which pip cannot install; use conda:
+                            #     conda install -c conda-forge pygmt
+                            # Without GMT the maps fall back to Plotly/matplotlib.
+scikit-learn>=1.2           # ML quality control, outlier screening, ML location
+netCDF4>=1.6                # export receiver-function CCP volumes as NetCDF
+openpyxl>=3.1               # read and write .xlsx tables
+
+# obspy itself pulls in requests, lxml, sqlalchemy and decorator, so those are
+# not repeated here.
+
+# --- deep learning: phase pickers and the CNN source-parameter model --------
+# PhaseNet, EQTransformer, GPD and the EQTP polarity picker run through
+# SeisBench on PyTorch.  Their trained weights are downloaded on first use, so
+# the machine needs network access the first time a picker is chosen.
+torch>=2.0                  # backend for SeisBench and for CNN re-training
+seisbench>=0.12.3           # 0.12.3 is the first release with the EQTP polarity model
+
+# --- running the test suite --------------------------------------------------
+pytest>=7.4
+
+# --- optional ------------------------------------------------------------------
+# Full probabilistic graphs in the IB-SPE module; the module uses emcee when
+# PyMC is absent.
+# pymc>=5.10

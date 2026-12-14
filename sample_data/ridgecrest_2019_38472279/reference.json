@@ -1,0 +1,41 @@
+{
+ "event_id": "38472279",
+ "network_operator": "Southern California Seismic Network (CI)",
+ "catalog": {
+  "origin_time": "2019-07-07T05:38:15Z",
+  "latitude": 35.7687,
+  "longitude": -117.57547,
+  "depth_km": 10.53,
+  "magnitude": 4.52,
+  "mag_type": "Mw",
+  "source": "SCSN catalogue (Abercrombie et al., 2025, 55-event subset)"
+ },
+ "focal_mechanism_HASH": {
+  "strike": 327,
+  "dip": 42,
+  "rake": -168,
+  "quality": "A",
+  "source": "SCSN HASH"
+ },
+ "moment_tensor_SCSN": {
+  "strike": 230,
+  "dip": 81,
+  "rake": -46,
+  "mw": 4.53,
+  "depth_km": 11.0,
+  "variance_reduction_percent": 86
+ },
+ "application_results": {
+  "moment_tensor": "Mw 4.54, planes 326/41/-175 and 233/87/-49, VR 83 %, DC 92 %, Kagan angle 7.2 deg to SCSN (all 32 stations, response removed to velocity, deviatoric, 0.05-0.12 Hz, 150 s window, depth 11 km, southern-California model)",
+  "focal_mechanism": "224/77/-25 and 320/65/-166, quality A, Kagan angle 24.7 deg to HASH (29 P polarities, polarities only, default search, southern-California model, SAC-header hypocentre)",
+  "location": "35.7696 N, 117.5827 W, depth 10.9 km, rms 0.39 s, 0.7 km from the SCSN epicentre (46 analyst picks, default locator, southern-California model)"
+ },
+ "recommended_settings": {
+  "velocity_model": "socal",
+  "moment_tensor_band_hz": [
+   0.05,
+   0.12
+  ],
+  "moment_tensor_depth_km": 11.0
+ }
+}

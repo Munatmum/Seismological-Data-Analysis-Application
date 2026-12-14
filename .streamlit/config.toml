@@ -1,0 +1,18 @@
+[server]
+# serves ./static (offline map coastlines for the Receiver Function page)
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#C2571A"
+backgroundColor = "#FBF6EE"
+secondaryBackgroundColor = "#F1E6D3"
+textColor = "#3B2F25"
+font = "serif"
+
+[runner]
+# A click made while a page is still running waits until the running script
+# reaches its next Streamlit call, instead of starting a second run beside it.
+# Two runs drawing Matplotlib figures at the same time fail (Matplotlib's
+# mathtext parser is not thread-safe), which appeared as a ParseException.
+fastReruns = false

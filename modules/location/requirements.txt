@@ -1,0 +1,17 @@
+# Dependencies of the earthquake-location module
+# (streamlit_app/modules/location).  Install with:
+#     pip install -r modules/location/requirements.txt
+
+# --- required ---------------------------------------------------------
+numpy>=1.23
+scipy>=1.9
+pandas>=1.5
+obspy>=1.4.0            # waveform and metadata I/O, TauP, QuakeML, geodesics
+plotly>=5.15            # interactive figures; >=5.24 gives the MapLibre maps
+streamlit>=1.35         # 1.35 is the first release with chart click capture
+matplotlib>=3.6         # publication figures
+
+# --- optional, enabled automatically when present ---------------------
+# cartopy>=0.22         # coastlines and borders on the publication map
+# seisbench>=0.5        # PhaseNet / EQTransformer deep-learning pickers
+# torch>=2.0            # required by seisbench

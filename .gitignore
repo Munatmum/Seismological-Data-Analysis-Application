@@ -1,0 +1,18 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Written by the application while it runs (per-user state and results)
+.streamlit/rf_recent_projects.json
+.streamlit/secrets.toml
+RF_projects/*
+!RF_projects/.gitkeep
+tests_summary.txt
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
