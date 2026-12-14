@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "Seismological Data Analysis Application"
+abstract: >-
+  A modular open-source Python framework, built with Streamlit, for the analysis of
+  local earthquakes: data processing, phase picking and earthquake location,
+  source parameters, moment tensor inversion, focal mechanisms and receiver
+  functions, with an optional machine-learning layer.
+authors:
+  - given-names: "Musa Ayinde"
+    family-names: "Tijani"
+    orcid: "https://orcid.org/0009-0006-0057-9069"
+    affiliation: "Department of Geology and Geophysics, College of Science, King Saud University, P. O. Box 2455, 11451 Riyadh, Saudi Arabia"
+  - given-names: "Ali Kamel"
+    family-names: "Abdelfattah"
+    affiliation: "Department of Geology and Geophysics, College of Science, King Saud University, P. O. Box 2455, 11451 Riyadh, Saudi Arabia"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/Munatmum/Seismological-Data-Analysis-Application"
+keywords:
+  - seismology
+  - earthquake location
+  - source parameters
+  - moment tensor
+  - focal mechanism
+  - receiver functions
+  - Streamlit
